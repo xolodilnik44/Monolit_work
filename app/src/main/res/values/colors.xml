@@ -1,0 +1,11 @@
+<resources>
+    <color name="ic_launcher_background">#FFFFFF</color>
+
+    <color name="btn_green">#4CAF50</color>
+    <color name="btn_green_text">#FFFFFF</color>
+    <color name="btn_grey">#E0E0E0</color>
+    <color name="btn_grey_text">#333333</color>
+    <color name="btn_red">#FF6B6B</color>
+    <color name="btn_red_text">#FFFFFF</color>
+    <color name="screen_bg">#1E1E1E</color>
+</resources>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/screen_bg">
+
+    <!-- Встроенный VK (веб-версия) — сверху, размер меняется перетаскиванием ручки ниже -->
+    <WebView
+        android:id="@+id/vkWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.7" />
+
+    <!-- Перетаскиваемая ручка изменения размера -->
+    <LinearLayout
+        android:id="@+id/resizeHandle"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:background="#3A3A3A"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:background="#888888" />
+    </LinearLayout>
+
+    <!-- Панель с командными кнопками — снизу, размер меняется перетаскиванием ручки выше -->
+    <ScrollView
+        android:id="@+id/buttonsScrollContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Переход к истории рейсов (дата, маршрут, потраченное топливо) -->
+        <Button
+            android:id="@+id/btnTripHistory"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="8dp"
+            android:text="📋 История рейсов"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:background="#2A2A2A"
+            android:textColor="#FFFFFF" />
+
+        <!-- Кнопки "/На N" — сетка 2x2 -->
+        <GridLayout
+            android:id="@+id/naButtonsGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="2">
+
+            <Button
+                android:id="@+id/btnNa6"
+                style="@style/CommandButton.Green"
+                android:text="/На 6"
+                android:layout_row="0"
+                android:layout_column="0" />
+
+            <Button
+                android:id="@+id/btnNa104"
+                style="@style/CommandButton.Green"
+                android:text="/На 104"
+                android:layout_row="0"
+                android:layout_column="1" />
+
+            <Button
+                android:id="@+id/btnNa123"
+                style="@style/CommandButton.Green"
+                android:text="/На 123"
+                android:layout_row="1"
+                android:layout_column="0" />
+
+            <Button
+                android:id="@+id/btnNa529"
+                style="@style/CommandButton.Green"
+                android:text="/На 529"
+                android:layout_row="1"
+                android:layout_column="1" />
+        </GridLayout>
+
+        <!-- "/Актив" — отдельный ряд той же ширины, что и колонка сетки, остаётся доступной всегда -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/btnAktiv"
+                style="@style/CommandButton.Grey"
+                android:layout_weight="1"
+                android:text="/Актив" />
+        </LinearLayout>
+
+        <!-- Секция "/Круг" — появляется вместо кнопок "/На N" после выбора локации -->
+        <LinearLayout
+            android:id="@+id/circleSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/circleValueInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Количество пассажиров"
+                android:inputType="number"
+                android:textColor="#000000"
+                android:textColorHint="#888888"
+                android:padding="10dp"
+                android:background="@android:color/white"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnCircle"
+                style="@style/CommandButton.Green"
+                android:layout_width="match_parent"
+                android:text="/Круг"
+                android:layout_marginBottom="8dp" />
+        </LinearLayout>
+
+        <!-- Красная кнопка "/Уйти" -->
+        <Button
+            android:id="@+id/btnUiti"
+            style="@style/CommandButton.Red"
+            android:layout_width="match_parent"
+            android:text="/Уйти"
+            android:layout_marginTop="8dp" />
+
+        <!-- Разделитель -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#3A3A3A"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="#Гараж"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Поле для ручного ввода значения -->
+        <EditText
+            android:id="@+id/garageValueInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Введите значение"
+            android:inputType="text"
+            android:textColor="#000000"
+            android:textColorHint="#888888"
+            android:padding="10dp"
+            android:background="@android:color/white"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnGarageVzyal"
+                style="@style/CommandButton.Green"
+                android:layout_weight="1"
+                android:text="Взял" />
+
+            <Button
+                android:id="@+id/btnGarageVernul"
+                style="@style/CommandButton.Grey"
+                android:layout_weight="1"
+                android:text="Вернул" />
+        </LinearLayout>
+
+    </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
