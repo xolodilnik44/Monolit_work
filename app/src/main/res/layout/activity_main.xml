@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -91,16 +92,24 @@
                 android:layout_column="1" />
         </GridLayout>
 
-        <!-- "/Актив" — отдельный ряд той же ширины, что и колонка сетки, остаётся доступной всегда -->
+        <!-- Счётчик текущего рейса и "/Актив" в одном ряду -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-            <View
+            <TextView
+                android:id="@+id/tripCounters"
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:gravity="center"
+                android:text="Круги: 0\nПасс.: 0"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp" />
 
             <Button
                 android:id="@+id/btnAktiv"
@@ -117,17 +126,63 @@
             android:orientation="vertical"
             android:visibility="gone">
 
-            <EditText
-                android:id="@+id/circleValueInput"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Количество пассажиров"
-                android:inputType="number"
-                android:textColor="#000000"
-                android:textColorHint="#888888"
-                android:padding="10dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="4dp"
+                android:text="Количество пассажиров"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_marginBottom="8dp"
                 android:background="@android:color/white"
-                android:layout_marginBottom="8dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPassengersMinus"
+                    android:layout_width="56dp"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="#E0E0E0"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="−"
+                    android:textAllCaps="false"
+                    android:textColor="#333333"
+                    android:textSize="22sp"
+                    app:cornerRadius="0dp" />
+
+                <TextView
+                    android:id="@+id/passengerCountValue"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#000000"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPassengersPlus"
+                    android:layout_width="56dp"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="#4CAF50"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="+"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    app:cornerRadius="0dp" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnCircle"

@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
@@ -62,7 +63,24 @@ class MainActivity : AppCompatActivity() {
 
         val naButtonsGrid = findViewById<View>(R.id.naButtonsGrid)
         val circleSection = findViewById<View>(R.id.circleSection)
-        val circleValueInput = findViewById<EditText>(R.id.circleValueInput)
+        val tripCounters = findViewById<TextView>(R.id.tripCounters)
+        val passengerCountValue = findViewById<TextView>(R.id.passengerCountValue)
+        var passengerCount = 0
+
+        fun renderPassengerCount() {
+            passengerCountValue.text = passengerCount.toString()
+        }
+
+        fun renderTripCounters() {
+            val circles = currentTrip?.circleCount ?: 0
+            val passengers = currentTrip?.passengerSum ?: 0
+            tripCounters.text = "Круги: $circles\nПасс.: $passengers"
+        }
+
+        fun resetPassengerCount() {
+            passengerCount = 0
+            renderPassengerCount()
+        }
 
         // Восстанавливаем состояние "на маршруте / не на маршруте" после
         // сворачивания или перезапуска приложения системой
@@ -82,6 +100,7 @@ class MainActivity : AppCompatActivity() {
             naButtonsGrid.visibility = View.VISIBLE
             circleSection.visibility = View.GONE
         }
+        renderTripCounters()
 
         // Кнопки "/На N" — при нажатии скрывают сетку и показывают "/Круг"
         // Формат заступления на маршрут теперь включает упоминание бота
@@ -100,6 +119,8 @@ class MainActivity : AppCompatActivity() {
                     naButtonsGrid.visibility = View.GONE
                     circleSection.visibility = View.VISIBLE
                     currentTrip = TripState(route = routeNumber, initialFuel = fuelAmount.toFloat())
+                    resetPassengerCount()
+                    renderTripCounters()
                     persistTripState(statePrefs, currentTrip)
                 }
             }
@@ -121,8 +142,9 @@ class MainActivity : AppCompatActivity() {
                     sendToVk("@monolitovec_bot /Уйти")
                     circleSection.visibility = View.GONE
                     naButtonsGrid.visibility = View.VISIBLE
-                    circleValueInput.setText("")
+                    resetPassengerCount()
                     currentTrip = null
+                    renderTripCounters()
                     statePrefs.edit()
                         .putBoolean(KEY_ON_ROUTE, false)
                         .remove(KEY_CURRENT_ROUTE)
@@ -135,24 +157,35 @@ class MainActivity : AppCompatActivity() {
                 sendToVk("@monolitovec_bot /Уйти")
                 circleSection.visibility = View.GONE
                 naButtonsGrid.visibility = View.VISIBLE
-                circleValueInput.setText("")
+                resetPassengerCount()
+                renderTripCounters()
             }
         }
 
-        // "/Круг" — значение вводится вручную в своё поле.
-        // Если поле пустое — отправляется "/Круг 0".
-        // Каждое нажатие увеличивает счётчик кругов и добавляет пассажиров к сумме за маршрут
+        findViewById<Button>(R.id.btnPassengersMinus).setOnClickListener {
+            if (passengerCount > 0) {
+                passengerCount -= 1
+                renderPassengerCount()
+            }
+        }
+
+        findViewById<Button>(R.id.btnPassengersPlus).setOnClickListener {
+            passengerCount += 1
+            renderPassengerCount()
+        }
+
+        // "/Круг" берёт число с кнопок +/−, а не из ручного ввода.
+        // Каждое нажатие увеличивает счётчик кругов и добавляет пассажиров к сумме за маршрут.
         findViewById<Button>(R.id.btnCircle).setOnClickListener {
-            val value = circleValueInput.text.toString().trim()
-            val passengers = value.toIntOrNull() ?: 0
-            val finalValue = if (value.isEmpty()) "0" else value
-            sendToVk("/Круг $finalValue")
-            circleValueInput.setText("")
+            val passengers = passengerCount
+            sendToVk("/Круг $passengers")
+            resetPassengerCount()
 
             currentTrip?.let { trip ->
                 trip.circleCount += 1
                 trip.passengerSum += passengers
                 persistTripState(statePrefs, trip)
+                renderTripCounters()
             }
         }
 
